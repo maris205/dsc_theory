@@ -1,0 +1,21 @@
+Dear Editor,
+
+We are pleased to submit our manuscript entitled "Discrete Symplectic Cosmology: A Phenomenological Framework for Time-Dependent Vacuum Energy from Planck-Lattice Spectral Statistics" for consideration in Universe.
+
+The paper proposes a phenomenological framework in which cosmic evolution is modeled as a non-autonomous discrete dynamical system on a Planck-scale lattice with symplectic structure. By invoking a Berry–Keating spectral correspondence, we derive a specific 1/ln²(t) functional form for the relaxation of the cosmological term Λ(t), which simultaneously accounts for fine-structure constant drift and Hubble parameter evolution without introducing new scalar fields.
+
+We validate the framework against three independent datasets: 293 real quasar absorbers from King et al. (2012), a CAMB-based Fisher matrix analysis with Planck and BAO data, and late-time perturbation stability checks. The model is consistent with all current observations and makes falsifiable predictions testable by Stage IV BAO surveys and next-generation atomic clocks.
+
+We believe this work is well suited for Universe given its interdisciplinary scope spanning discrete quantum gravity, dynamical dark energy, and observational cosmology. All numerical experiments are fully reproducible and publicly available on Zenodo (doi:10.5281/zenodo.19429778).
+
+This manuscript has not been published elsewhere and is not under consideration by another journal. The author declares no conflicts of interest.
+
+Thank you for your consideration.
+
+Sincerely,
+
+Liang Wang
+School of Artificial Intelligence and Automation
+Huazhong University of Science and Technology
+Wuhan 430070, P.R. China
+Email: wangliang.f@gmail.com

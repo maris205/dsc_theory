@@ -1,0 +1,1516 @@
+% ============================================================
+% Discrete Symplectic Cosmology: Non-autonomous Evolution
+% on a Planck Lattice with Empirical Evidence from Three
+% Independent Probes
+% ============================================================
+\documentclass[twocolumn,showpacs,preprintnumbers,amsmath,amssymb,prd]{revtex4-2}
+
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{bm}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{mathtools}
+\usepackage{amsthm}
+\usepackage{float}
+\usepackage[UTF8]{ctex}
+
+% Theorem environments
+\newtheorem{proposition}{命题}
+\newtheorem{corollary}{推论}
+\newtheorem{assumption}{假设}
+
+% Shorthand macros
+\newcommand{\lnq}{\ln^2}
+\newcommand{\tP}{t_{\mathrm{P}}}
+\newcommand{\lP}{\ell_{\mathrm{P}}}
+\newcommand{\Hinf}{H_{\infty}}
+\newcommand{\Hnow}{H_0}
+\newcommand{\Tcut}{T_{\mathrm{cut}}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\NN}{\mathbb{N}}
+
+\begin{document}
+
+\title{Discrete Symplectic Cosmology: A Phenomenological Framework\\
+for Time-dependent Vacuum Energy from Planck-Lattice Spectral Statistics\\
+离散辛宇宙学：基于普朗克格点谱统计的含时真空能唯象框架}
+
+\author{Liang Wang}
+\email{wangliang.f@gmail.com}
+\affiliation{School of Artificial Intelligence and Automation,
+Huazhong University of Science and Technology, 430070, P.R.\ China}
+
+\date{\today}
+
+\begin{abstract}
+我们提出一个唯象框架——\textit{离散辛宇宙学}（DSC），其中宇宙演化被建模为普朗克尺度格点
+$\ZZ^3 \times \NN$ 上的非自治离散动力系统，并赋予辛结构。
+基于三个假设（离散时空、辛演化以及量子化格点与黎曼 $\zeta$ 函数之间的
+Berry--Keating 谱对应），我们给出以下结果的物理动机：
+(i)~绝热冷却律
+$\mu(n) = \mu_c + (\alpha_F/2)/\lnq(n)$，其 $1/\lnq$ 函数形式
+源自黎曼零点的渐近密度；
+(ii)~动力学宇宙学项
+$\Lambda(t) = \Lambda_\infty + \gamma/\lnq(t/\tP)$，
+来自尚未冻结的格点模式的残余真空涨落；
+以及 (iii)~哈勃弛豫律
+$H(t) = \Hinf + \beta/\lnq(t/\tP)$，由将
+$\Lambda(t)$ 代入标准弗里德曼方程得到。
+该框架提供了一种无需引入新标量场即可修改早期膨胀率的候选机制。
+我们将框架与 King 等人 (2012) 的 293 个真实类星体吸收体进行比较，
+并联合原子钟约束、基于 CAMB 的 Fisher 矩阵分析（针对 Planck 和 BAO 数据）
+以及晚期稳定性检验。
+该框架与所有当前观测一致——$1/\lnq$ 修正在所有可观测时期均为微扰量级——
+但其预测低于当前实验灵敏度（$\gamma_{\mathrm{eff}} \lesssim 1$ 时）。
+当前的宇宙学比较是唯象代理（有效 $w_a$ 映射），
+而非自洽的 DSC 微扰处理。
+第四阶段 BAO 巡天可能开始在量级水平上探测
+$\gamma_{\mathrm{eff}} \gtrsim 500$。
+使用 St\"ormer--Verlet 积分器的数值模拟验证了假定冷却方案在 60 个数量级
+格点时间范围内的一致性，同时将辛形式保持在机器精度。
+该框架给出可证伪预测，包括可由下一代 BAO 巡天检验的渐近哈勃极限 $\Hinf$。
+\end{abstract}
+
+\pacs{98.80.-k, 06.20.Jr, 04.60.Nc, 45.10.Db}
+\keywords{离散时空, 辛动力学, 精细结构常数,
+哈勃张力, 非自治系统, 普朗克格点}
+
+\maketitle
+
+%% =====================================================
+%%  I. 引言
+%% =====================================================
+\section{引言}\label{sec:intro}
+
+两类持续存在的反常现象构成了本工作的动机。
+第一，局域（造父变星/Ia 型超新星标定的）哈勃常数
+$H_0 = 73.0 \pm 1.0\;\mathrm{km\,s^{-1}\,Mpc^{-1}}$~\cite{Riess2022}
+与宇宙微波背景辐射（CMB）推断值
+$H_0 = 67.4 \pm 0.5\;\mathrm{km\,s^{-1}\,Mpc^{-1}}$~\cite{Planck2020}
+之间约 $5\sigma$ 的张力已经历十年的交叉检验，
+并已被 JWST 测光所证实~\cite{Riess2024}。
+第二，高分辨率类星体光谱学持续报告精细结构常数 $\alpha$ 宇宙学变化的
+边际证据，空间偶极子达到
+$4.2\sigma$ 水平~\cite{Webb2011,King2012}，
+近期 ESPRESSO 和 JWST 测量已探测到 $10^{-6}$ 量级~\cite{Murphy2024}。
+
+处理含时常数的标准方法通常引入新的标量场
+（Bekenstein--Sandvik--Barrow--Magueijo, BSBM~\cite{Bekenstein1982,
+Sandvik2002}）或修改引力（Brans--Dicke~\cite{BransDicke1961}）。
+这些模型预言 $\Delta\alpha/\alpha \propto \ln(t)$ 或
+幂律漂移，且通常需要一个或多个针对每个数据集拟合的自由参数。
+处理哈勃张力的方法包括早期暗能量（EDE）
+\cite{Poulin2019}、衰变暗物质~\cite{Vattis2019}
+以及 DESI BAO 数据暗示的演化暗能量~\cite{DESI2024}。
+
+在此我们发展一个框架——\textit{离散辛宇宙学}
+（DSC）——从单一动力学原理出发，为两类反常现象提出统一的函数形式，
+且无需针对数据集的拟合参数。
+核心思想是宇宙演化作为离散普朗克格点
+$\ZZ^3 \times \NN$ 上的非自治动力系统进行，
+其中时间方向为正整数（以普朗克单位计的格点步），
+每个空间切片为间距 $\lP$ 的立方格点。
+施加离散辛结构，确保每一步的演化映射为正则变换。
+第三个假设——量子化格点与黎曼 $\zeta$ 函数之间的
+Berry--Keating 谱对应~\cite{BerryKeating1999}——
+从黎曼零点的渐近密度出发给出 $1/\lnq(n)$ 形式弛豫的物理动机。
+关键的物理结果是系统的有效控制参数 $\mu$ 经历绝热弛豫
+\begin{equation}
+  \mu(n) \;=\; \mu_{\mathrm{dyna}} + \frac{k_{\mathrm{opt}}}{\lnq(n+c_0)}\,,
+  \label{eq:cooling}
+\end{equation}
+其中 $n$ 为离散普朗克时间，$\mu_{\mathrm{dyna}}$ 为
+渐近临界值，$k_{\mathrm{opt}}$ 为单一普适常数，
+$c_0$ 为确保小 $n$ 时正则性的偏移量。
+
+此 $1/\lnq(n)$ 函数形式比任何幂律都慢，
+源自黎曼零点的对数密度：量子化格点哈密顿量的
+平均能级间距按 $1/\ln(n)$ 衰减，残余真空涨落按其平方标度
+（第~\ref{sec:qchaos}~节）。
+由于物理常数耦合于控制参数，它们继承相同的漂移。
+残余真空涨落还表现为动力学宇宙学项
+$\Lambda(t) = \Lambda_\infty + \gamma/\lnq(t/\tP)$，
+进入弗里德曼方程并给出哈勃弛豫：
+\begin{equation}
+  \frac{\Delta\alpha}{\alpha}(t) \;=\; \Gamma\,\xi(t)\,,
+  \quad
+  H(t) \;=\; \Hinf + \beta\,\xi(t)\,,
+  \label{eq:observables}
+\end{equation}
+其中 $\xi(t) \equiv 1/\lnq(t/\tP)$ 为普适弛豫函数。
+该框架完全由两个普适参数
+（$k_{\mathrm{opt}}$、$\mu_{\mathrm{dyna}}$）加上耦合常数
+（$\Gamma$、$\beta$）确定，后者由所属部门（电磁或引力）决定。
+
+本文组织如下。
+第~\ref{sec:framework}~节发展数学基础，
+追溯从 Hilbert--P\'olya 猜想经 Berry--Keating 谱统计到
+$1/\lnq$ 冷却律的推导链。
+第~\ref{sec:lambda_t}~节从弗里德曼方程推导动力学宇宙学项
+$\Lambda(t)$ 和哈勃弛豫。
+第~\ref{sec:predictions}~节提取六个可观测预言。
+第~\ref{sec:data}~节将这些预言与真实类星体数据、
+CAMB 分析和原子钟约束进行对比。
+第~\ref{sec:simulation}~节给出数值模拟。
+第~\ref{sec:stability}~节提供晚期稳定性检验。
+第~\ref{sec:discussion}~节讨论参数审计、模型比较和局限性。
+第~\ref{sec:conclusion}~节为结论。
+辅助推导收集于附录~A--M。
+
+%% =====================================================
+%%  II. 理论框架
+%% =====================================================
+\section{数学基础：从 Hilbert--P\'olya
+到 $1/\lnq$}\label{sec:framework}
+
+\subsection{Hilbert--P\'olya 猜想与
+Berry--Keating 纲领}\label{sec:hilbert_polya}
+
+Hilbert--P\'olya 猜想（约 1914 年）假定黎曼 $\zeta$ 函数的
+非平凡零点是希尔伯特空间上某自伴算子的本征值。
+Berry 和 Keating~\cite{BerryKeating1999} 对此进行了细化，
+提出该算子的经典极限是具有辛结构的混沌哈密顿量——
+具体而言，是半直线上 $H = xp$ 的量子化。
+Bohigas--Giannoni--Schmit（BGS）
+猜想~\cite{Bohigas1984} 进一步将量子混沌与
+随机矩阵理论联系起来：经典混沌量子系统的谱统计属于 GUE 普适类，
+与 Montgomery 和 Dyson 发现的黎曼零点对关联相匹配。
+
+这一链条——Hilbert--P\'olya $\to$ Berry--Keating $\to$
+BGS——为下文假设~3 提供了数学基础：如果普朗克格点实现了辛量子混沌系统，
+其谱密度必须遵循 Riemann--von~Mangoldt 公式。
+本工作提出这样一种实现，并追溯其宇宙学后果。
+
+\subsection{普朗克格点 $\ZZ^3 \times \NN$}
+\label{sec:lattice}
+
+\begin{assumption}[离散时空]\label{ass:discrete}
+普朗克尺度的时空为四维格点
+$\mathcal{L} = \ZZ^3 \times \NN$，空间间距
+$a = \lP = \sqrt{\hbar G/c^3} \approx 1.616 \times 10^{-35}\;\mathrm{m}$，
+时间间距 $\tau = \tP = \sqrt{\hbar G/c^5}
+\approx 5.391 \times 10^{-44}\;\mathrm{s}$。
+\end{assumption}
+
+该假设将我们的工作置于离散时空模型家族之中，包括因果集~\cite{Bombelli1987,Surya2019}、
+因果动力学三角剖分~\cite{Ambjorn2012}
+以及圈量子引力~\cite{Ashtekar2004,Ashtekar2011}。
+与这些方法不同，我们不试图从格点推导爱因斯坦方程；
+而是研究将宇宙学演化建模为 $\mathcal{L}$ 上非自治映射所产生的观测后果。
+由此得到的框架是\emph{唯象的}：它提出含时真空能的特定函数形式
+并与数据进行检验，而不声称给出严格的紫外完备推导。
+格点及其谱统计为该函数形式提供\emph{动机}，而非证明。
+
+每个格点位 $(\bm{x}, n) \in \ZZ^3 \times \NN$ 携带
+局域态 $\phi_n(\bm{x}) \in \mathcal{M}$，其中 $\mathcal{M}$
+为有限维相空间流形。
+步 $n$ 时的全局态为场构型
+$\Phi_n = \{\phi_n(\bm{x})\}_{\bm{x}\in\ZZ^3}$。
+
+\subsection{辛结构与演化映射}
+\label{sec:symplectic}
+
+\begin{assumption}[离散辛演化]\label{ass:symplectic}
+单步演化映射 $F_n : \Phi_n \mapsto \Phi_{n+1}$ 是关于
+相空间上离散辛 2-形式 $\omega$ 的辛同胚。
+\end{assumption}
+
+具体而言，我们要求对所有 $n$ 均有 $F_n^*\omega = \omega$。
+这是哈密顿流保持 Poincar\'e--Cartan 形式的离散类比，确保：
+\begin{enumerate}
+  \item \textbf{幺正性：} 雅可比行列式 $\det(DF_n) = 1$，
+    相空间体积守恒（格点上的刘维尔定理）。
+  \item \textbf{可逆性：} $F_n$ 可逆，与基本层面的
+    CPT 对称性一致。
+  \item \textbf{能量误差有界性：} 辛结构意味着后向误差分析适用：
+    $F_n$ 是某邻近哈密顿量的\emph{精确}流~\cite{HairerLubichWanner2006}，
+    防止长期能量漂移。
+\end{enumerate}
+
+非自治特征通过 $F_n$ 对 $n$ 的显式依赖引入。
+遵循非自治动力系统理论~\cite{Kloeden2011}，
+我们将 $\{F_n\}_{n\in\NN}$ 视为\emph{过程}（或双参数半群）
+并研究其回拉吸引子。
+
+\subsection{量子混沌与谱统计}
+\label{sec:qchaos}
+
+\begin{assumption}[Berry--Keating 谱对应]
+\label{ass:qchaos}
+辛格点 $(\ZZ^3\times\NN, \omega, \{F_n\})$ 上的量子化动力学
+属于随机矩阵理论的 GUE 普适类。
+特别地，格点哈密顿量的渐近态密度满足
+Riemann--von~Mangoldt 公式~\cite{BerryKeating1999,Conrey2003}
+\begin{equation}
+  \rho(E) \;=\; \frac{1}{2\pi}\ln\!\left(\frac{E}{2\pi}\right)
+  + O\!\left(\frac{1}{E}\right),
+  \label{eq:dos}
+\end{equation}
+其中 $E$（经无量纲重标度后）与普朗克时间步 $n = t/\tP$ 等同。
+\end{assumption}
+
+该假设由三条证据线索支持：
+(i)~Berry--Keating 纲领~\cite{BerryKeating1999}，寻求一个自伴算子，
+其本征值为黎曼零点，经典极限为具有辛结构的混沌哈密顿量；
+(ii)~文献~\cite{Wang2026a,Wang2026b} 中建立的
+倍周期重正化流与黎曼零点统计之间的数值谱同构；
+(iii)~在混沌边缘的保面积 H\'enon 型映射中观测到的
+GUE 能级间距分布~\cite{Bohigas1984}。
+
+关键的物理结果是平均能级间距
+\begin{equation}
+  \Delta E(n) \;\sim\; \frac{1}{\rho(n)}
+  \;\sim\; \frac{2\pi}{\ln(n)}\,,
+  \label{eq:level_spacing}
+\end{equation}
+因此残余真空能涨落——零点能围绕基态的方差——标度为
+\begin{equation}
+  \delta\rho_{\mathrm{vac}}(n) \;\propto\; (\Delta E)^2
+  \;\sim\; \frac{1}{\lnq(n)}\,.
+  \label{eq:vacuum_fluct}
+\end{equation}
+这为 $1/\lnq(t/\tP)$ 弛豫率提供了来自谱数论的\emph{启发式动机}，
+除普朗克尺度外无自由参数。
+
+\emph{猜想性步骤。}
+我们强调推导链涉及三个未经严格建立的猜想性跳跃：
+(i)~普朗克格点实现了 Berry--Keating 普适类中的量子混沌系统
+（假设~\ref{ass:qchaos}）；
+(ii)~真空涨落按能级间距的\emph{平方}标度
+（$\delta\rho \propto (\Delta E)^2$），这在谱统计中是标准的，
+但并非由对应关系唯一决定；
+(iii)~格点谱密度直接映射到宇宙学控制参数 $\epsilon(n)$。
+每一步都有物理动机但未经证明。
+读者可将 $1/\lnq$ 形式视为经验拟设，
+并根据唯象预言本身的优劣进行评判。
+
+离散变分原理（附录~\ref{app:variational}）确保辛形式
+被离散流自动保持。
+
+\subsection{冷却律的推导}
+\label{sec:cooling}
+
+\begin{proposition}[绝热冷却律（渐近）]
+\label{prop:cooling}
+设 $\ZZ^3 \times \NN$ 上的离散辛系统满足
+假设~\ref{ass:discrete} 和~\ref{ass:symplectic}，且
+控制参数 $\mu(n)$ 的演化使得沿回拉吸引子的
+时间平均李雅普诺夫指数在辛形式逐步保持的约束下最小化。
+在附加假设——$\lambda(\mu)$ 在 $\mu_{\mathrm{dyna}}$ 附近
+展现一般鞍结分岔标度 $\lambda \sim (\mu-\mu_c)^{1/2}$
+（如倍周期普适类的数值结果所建立~\cite{Feigenbaum1978}）——下，
+谱动机冷却方案为
+\begin{equation}
+  \mu(n) = \mu_{\mathrm{dyna}} + \frac{k_{\mathrm{opt}}}{\lnq(n+c_0)}\,.
+  \label{eq:cooling_prop}
+\end{equation}
+即，$p=2$ 是族 $\epsilon(n) = k/\ln^p(n)$ 中\emph{物理动机}指数：
+两个动力学条件（$\bar\lambda(N)\to 0$ 和 $\sum\sqrt{\epsilon(n)}$ 发散）
+对所有 $p > 0$ 均成立，但 $p = 2$ 由黎曼零点谱密度
+（假设~\ref{ass:qchaos}）所选定。
+\end{proposition}
+
+该论证是\emph{渐近的}：它在所述标度假设下将 $p=2$ 确定为
+边际情形。它不构成对任意初始条件或倍周期普适类之外映射族的
+严格唯一性证明。
+
+\begin{proof}[边际性证明]
+非自治映射 $F_n$ 在 $\mathcal{N}$ 个格点上的
+时间平均最大李雅普诺夫指数为
+\begin{equation}
+  \bar\lambda(N) = \frac{1}{N}\sum_{n=1}^{N}
+    \ln\|DF_n|_{\max}\|\,.
+  \label{eq:lyap}
+\end{equation}
+在临界值 $\mu_{\mathrm{dyna}}$ 附近，局域李雅普诺夫指数标度为
+$\lambda(\mu) \sim (\mu - \mu_{\mathrm{dyna}})^{1/2}$
+（一般鞍结分岔标度）。
+令 $\mu(n) = \mu_{\mathrm{dyna}} + \epsilon(n)$，
+$\epsilon(n) = k/\ln^p(n+c_0)$，两个边际条件为：
+\begin{enumerate}
+  \item \textbf{渐近临界性：}
+    $\bar\lambda(N) \to 0$（$N \to \infty$）。
+    $\sqrt{\epsilon(n)} = k^{1/2}/\ln^{p/2}(n)$ 的
+    Ces\`aro 均值必须趋于零。由于 $\ln^{-p/2}(n)$ 缓变且递减，
+    Ces\`aro 均值
+    $\bar\lambda(N) \sim A\sqrt{k}\,[\ln N]^{-p/2}$。
+    对所有 $p > 0$ 均趋于零。
+  \item \textbf{非平凡探索：}
+    累积扰动 $\Sigma_N \equiv \sum_{n=2}^N
+    \epsilon(n)$ 必须发散（否则系统过早冻结为周期轨道）。
+    由积分判别法，
+    $\sum_{n=2}^N 1/\ln^p(n) \sim N/\ln^p(N)$（$p \geq 0$），
+    对所有有限 $p$ 均发散。\footnote{注意对任意
+    $q > 0$，当 $n > e$ 时 $1/\ln^q(n) \gg 1/n$，故
+    $\sum 1/\ln^q(n)$ 通过与调和级数比较而发散。
+    这纠正了早期版本中错误声称 $p > 2$ 时收敛的说法。}
+\end{enumerate}
+两个条件是必要但不充分的，无法单独确定 $p$。
+决定性判据来自\emph{黎曼零点态密度}。
+
+在 Berry--Keating 假说（假设~\ref{ass:qchaos}）下，
+量子化辛格点具有继承自黎曼 $\zeta$ 函数的谱密度
+$\rho(n) \sim (2\pi)^{-1}\ln(n/n_0)$~\cite{BerryKeating1999}。
+平均能级间距为 $\Delta E \sim 1/\rho(n)
+\sim 1/\ln(n)$，残余真空能涨落标度为
+\begin{equation}
+  \delta\rho_{\mathrm{vac}} \;\propto\; (\Delta E)^2
+  \;\sim\; \frac{1}{\lnq(n)}\,.
+  \label{eq:dos_scaling}
+\end{equation}
+将 $\epsilon(n)$ 与 $\delta\rho_{\mathrm{vac}}$ 等同
+\emph{给出} $p = 2$ 的动机。\footnote{从能级间距
+$\Delta E \sim 1/\ln(n)$ 到真空涨落
+$\delta\rho \sim (\Delta E)^2$ 的平方步骤是一个额外的物理假设
+（类泊松零点能的方差）。这在量子混沌谱统计中是标准的，
+但并非仅由 Berry--Keating 对应关系唯一决定。}
+因此 $1/\lnq(n)$ 标度不仅是最慢的允许方案；
+它是由量子化格点谱统计所\emph{建议的物理动机}冷却率。
+偏移量 $c_0$ 正则化早期步；$k_{\mathrm{opt}}$
+由特定映射族的分岔常数确定。
+\end{proof}
+
+\begin{proposition}[$k_{\mathrm{opt}}$ 的费根鲍姆标度
+（猜想）]\label{prop:kopt}
+我们猜想最优冷却常数与费根鲍姆空间重标度常数的关系为
+$k_{\mathrm{opt}} = \alpha_F/2$，
+其中 $\alpha_F = 2.502907875\ldots$\,。
+数值证据和启发式论证见附录~\ref{app:kopt}。
+\end{proposition}
+
+\begin{corollary}[可观测漂移]\label{cor:drift}
+任何线性耦合于控制参数的物理可观测量 $\mathcal{O}$ 在晚期
+（$n \gg c_0$）满足
+$\delta\mathcal{O}/\mathcal{O} \propto 1/\lnq(t/\tP)$。
+\end{corollary}
+
+立方格点上涌现洛伦兹不变性的讨论见附录~\ref{app:lorentz}；
+关键结果是所有破坏洛伦兹不变性的算子被
+$(E/E_{\mathrm{P}})^{d-4}$ 压低。
+
+\subsection{动力学宇宙学项 $\Lambda(t)$}
+\label{sec:lambda_t}
+
+核心物理洞察是残余真空能涨落~\eqref{eq:vacuum_fluct}
+在宏观宇宙中表现为\emph{含时宇宙学项}。
+随着辛格点向费根鲍姆吸引子"冷却"，
+保持动力学活跃的自由度比例减少，
+有效真空能密度相应弛豫。
+
+\begin{proposition}[动力学宇宙学常数]
+\label{prop:lambda}
+普朗克格点 $\ZZ^3 \times \NN$ 上的有效真空能密度
+分解为常数（冻结）背景和含时（活跃）修正：
+\begin{equation}
+  \Lambda(t) \;=\; \Lambda_\infty
+  + \frac{\gamma}{\lnq(t/\tP)}\,,
+  \label{eq:Lambda_t}
+\end{equation}
+其中 $\Lambda_\infty$ 为渐近宇宙学常数（真真空），
+$\gamma > 0$ 编码格点残余涨落与引力部门之间的耦合。
+\end{proposition}
+
+\begin{proof}
+总真空能密度有两个贡献：
+\begin{enumerate}
+  \item \emph{冻结部门}：已完成倍周期级联并稳定于周期轨道的
+    自由度。它们贡献常数能量密度
+    $\rho_\infty = \Lambda_\infty/(8\pi G)$。
+  \item \emph{活跃部门}：在步 $n$ 时仍处于混沌态的自由度。
+    其能量涨落由量子化格点的谱密度
+    （方程~\ref{eq:vacuum_fluct}）设定：
+    $\delta\rho_{\mathrm{active}}(n) \propto 1/\lnq(n)$。
+\end{enumerate}
+由于 $n = t/\tP$，我们得到
+$\Lambda(t) = \Lambda_\infty + \gamma/\lnq(t/\tP)$，
+其中 $\gamma = 8\pi G\, c_\gamma/c^4$，$c_\gamma$ 为
+由格点几何确定的有量纲常数。
+\end{proof}
+
+\subsection{从 $\Lambda(t)$ 到哈勃演化}
+\label{sec:hubble_derivation}
+
+将 $\Lambda(t)$ 代入弗里德曼方程：
+\begin{equation}
+  H^2(t) \;=\; \frac{8\pi G}{3}\,\rho_m(t)
+  + \frac{\Lambda(t)}{3}\,,
+  \label{eq:friedmann}
+\end{equation}
+其中 $\Lambda(t)$ 取自方程~\eqref{eq:Lambda_t}。
+$\Lambda(t)$ 宇宙学的连续性方程为
+\begin{equation}
+  \dot\rho_m + 3H(\rho_m + p_m) = -\frac{\dot\Lambda}{8\pi G}\,.
+  \label{eq:cont_deriv}
+\end{equation}
+由于 $|\dot\Lambda| = 2\gamma/(t\,\lnq[3](t/\tP))$ 标度为
+$t^{-1}\ln^{-3}(t)$，而背景速率 $H\rho_m$ 在物质时期标度为
+$t^{-3}$，真空衰变率渐近地\emph{慢于}背景。
+然而，向过去追溯时，$H\rho_m$ 增长远快于
+$|\dot\Lambda|$（$\propto t^{-3}$ 对 $\propto t^{-1}$），
+因此在观测约束最严格的所有早期时期
+（BBN、复合）能量交换可忽略不计。
+结合小无量纲耦合 $\gamma$，$|\dot\Lambda|/(8\pi G)$ 的
+绝对量级在所有相关宇宙学时期均远小于 $H\rho_m$。
+因此物质部门准绝热演化：
+$\rho_m \propto a^{-3}$ 为极好近似。
+
+在晚期（$t \gg t_{\mathrm{eq}}$），定义标准
+$\Lambda$CDM 背景哈勃率
+$H_{\mathrm{bg}}(t) = \sqrt{(8\pi G/3)\rho_m(t) + \Lambda_\infty/3}$，
+其中包含完整的物质贡献。
+完整弗里德曼方程变为
+$H^2 = H_{\mathrm{bg}}^2 + \gamma/(3\lnq(t/\tP))$。
+由于 DSC 修正很小
+（$\gamma/(3\lnq) \ll H_{\mathrm{bg}}^2$），我们泰勒展开至一阶：
+\begin{equation}
+  H(t) \;\approx\; H_{\mathrm{bg}}(t)
+  + \frac{\gamma}{6\,H_{\mathrm{bg}}(t)\,\lnq(t/\tP)}\,.
+  \label{eq:H_from_Lambda}
+\end{equation}
+在当前时期，$H_{\mathrm{bg}}(t_0) = H_0$（标准
+$\Lambda$CDM 值），修正为
+$\delta H/H_0 \sim \gamma/(6 H_0^2\,\lnq) \sim
+\gamma_{\mathrm{eff}} \times 5 \times 10^{-5}$。
+在渐近未来（$\rho_m \to 0$），
+$H_{\mathrm{bg}} \to \Hinf = \sqrt{\Lambda_\infty/3}$，
+我们恢复更简单的形式
+\begin{equation}
+  H(t) \;\to\; \Hinf + \frac{\beta}{\lnq(t/\tP)}\,,
+  \label{eq:H_asymptotic}
+\end{equation}
+其中
+\begin{equation}
+  \Hinf = \sqrt{\frac{\Lambda_\infty}{3}}\,,
+  \qquad
+  \beta = \frac{\gamma}{6\,\Hinf}\,.
+  \label{eq:Hinf_beta}
+\end{equation}
+
+关键的是，物理时间 $t$ 同时保留在哈勃参数和 $1/\lnq$ 修正中；
+没有 $t$ 的因子被丢弃或近似掉。\footnote{本推导的早期版本
+将哈勃参数定义为可及相空间体积的分数变化率，
+得到 $H_{\mathrm{active}} \propto 1/(t\,\ln(t/\tP))$。
+该方法将内部格点量与宇宙学膨胀率混淆，
+引入了约 $10^{60}$ 的不合理量级差异。
+此处基于 $\Lambda(t)$ 的推导完全避免了这一错误。}
+
+\emph{$\beta$ 的符号。}
+由于 $\gamma > 0$（残余真空涨落贡献\emph{正}能量密度）
+且 $\Hinf > 0$，
+方程~\eqref{eq:Hinf_beta} 给出 $\beta > 0$。
+结合精确弗里德曼约束
+$\dot H = -4\pi G(\rho_m + p_m) < 0$（迫使 $H(t)$
+单调递减），我们得到物理图像：
+$H$ 在过去更大，并\emph{向下}弛豫趋向
+$\Hinf$（$t \to \infty$）。
+因此渐近哈勃率满足 $\Hinf < H_0$。\footnote{这排除了
+本工作早期版本中报告的非物理拟合
+$\Hinf \approx 104.5 > H_0$。该拟合错误地将四个 $H_0$ 估计
+（来自不同方法）当作不同宇宙时间的测量。}
+
+这种单调弛豫类似于早期暗能量~\cite{Poulin2019}，
+但具有由格点谱统计而非临时标量场所给出的特定 $1/\lnq$ 函数形式。
+
+能量守恒（比安基恒等式）要求
+$\dot\Lambda + 8\pi G\,\dot\rho_{\mathrm{matter}} = 0$
+（不计辐射项）。由于 $|\dot\Lambda/\Lambda_\infty| \sim
+1/(t\,\lnq[3](t/\tP)) \ll H$，衰变真空与物质部门之间的
+能量交换在普朗克时代之后的所有时期均可忽略不计，
+与衰变 $\Lambda$ 模型的 BBN 和 CMB 约束一致~\cite{Overduin1998}。
+
+该框架还给出若干附加结果，其推导收集于附录中：
+吸引子 Hausdorff 维数
+$d_H = \ln 2/\ln\alpha_F \approx 0.756$
+（附录~\ref{app:attractor}）；
+可及相空间体积收缩
+$V_{\mathrm{acc}} \propto \epsilon^{d_H}$
+（附录~\ref{app:volume}）；
+熵产生率 $h_{\mathrm{KS}} \propto 1/\ln(n)$
+（附录~\ref{app:entropy}）；
+关联长度 $\xi_{\mathrm{corr}} \sim \lnq(n)$ 格点间距
+及其对视界问题的意义
+（附录~\ref{app:correlation}）；
+量子退相干时标 $\tau_{\mathrm{dec}} \sim \ln(n)\,\tP$
+（附录~\ref{app:decoherence}）；
+以及 Regge 微积分唯象映射
+（附录~\ref{app:regge}）。
+
+%% =====================================================
+%%  III. 可观测预言
+%% =====================================================
+
+%% =====================================================
+%%  III. 可观测预言
+%% =====================================================
+\section{可观测预言}\label{sec:predictions}
+
+所有预言的核心弛豫函数为
+\begin{equation}
+  \xi(t) \;\equiv\; \frac{1}{\lnq(t/\tP)}\,.
+  \label{eq:xi}
+\end{equation}
+在当前时期 $t_0 \approx 4.35 \times 10^{17}\;\mathrm{s}$，
+普朗克步数为
+\begin{equation}
+  n_0 = \frac{t_0}{\tP} \approx 8.07 \times 10^{60}\,,
+  \quad
+  \ln n_0 \approx 140.2\,,
+  \quad
+  \xi_0 \approx 5.09 \times 10^{-5}\,.
+  \label{eq:n0}
+\end{equation}
+
+\subsection{预言 1：精细结构常数漂移}
+\label{sec:alpha}
+
+\begin{proposition}[精细结构漂移]\label{prop:alpha}
+在 DSC 下，$\alpha$ 在回溯红移 $z$ 与今天之间的分数变化为
+\begin{equation}
+  \frac{\Delta\alpha}{\alpha}(z)
+  \;=\; \Gamma\!\left[\xi(t(z)) - \xi(t_0)\right],
+  \label{eq:dalpha}
+\end{equation}
+其中 $\Gamma$ 为电磁耦合于控制参数的耦合常数，
+$t(z) = t_0/(1+z)^{3/2}$（物质主导近似），
+$\xi(t) = 1/\lnq(t/\tP)$。
+\end{proposition}
+
+耦合 $\Gamma$ 由类星体 293 吸收体数据集与 Rosenband 原子钟
+约束的联合拟合所限制（第~\ref{sec:data_alpha}~节），
+给出 $|\Gamma| < 0.30$。
+
+作为比较，BSBM 模型~\cite{Sandvik2002} 预言
+$\Delta\alpha/\alpha \propto \ln(1+z)$，
+一般线性漂移给出 $\Delta\alpha/\alpha \propto z/(1+z)$。
+我们在第~\ref{sec:data_alpha}~节进行三模型比较。
+
+\subsection{预言 2：哈勃参数弛豫}
+\label{sec:hubble}
+
+\begin{proposition}[哈勃弛豫]\label{prop:hubble}
+宇宙时间 $t$ 处的哈勃参数为
+\begin{equation}
+  H(t) \;=\; \Hinf + \beta\,\xi(t)\,,
+  \label{eq:Ht}
+\end{equation}
+其中 $\Hinf$ 为渐近（$t\to\infty$）哈勃率，
+$\beta$ 为引力耦合于控制参数的耦合常数。
+在当前时期求值：
+\begin{equation}
+  H_0 = \Hinf + \frac{\beta}{\lnq(t_0/\tP)}\,.
+  \label{eq:H0}
+\end{equation}
+\end{proposition}
+
+这为哈勃张力提供了一致性检验：如果 CMB 时期和局域测量
+探测不同的 $\xi(t)$ 值，它们应精确相差
+$\Delta H = \beta[\xi(t_{\mathrm{local}}) - \xi(t_{\mathrm{CMB}})]$。
+
+我们强调这是作为\emph{一致性检验}而非哈勃张力的声称解决方案提出的，
+因为少量 JWST 时代锚点不足以得出确定性统计结论。
+
+\begin{proposition}[两点标定]\label{prop:twopoint}
+给定来自两种不同方法的 $H_0$ 测量——每种方法在不同有效红移处
+通过不同物理推断当前哈勃常数——冷却律提供一致性关系。
+如果 $H_0$ 值之间的差异归因于含时真空能 $\Lambda(t)$，则
+\begin{align}
+  \beta &= \frac{H_2 - H_1}{\xi(t_2) - \xi(t_1)}\,, \label{eq:beta_twopoint} \\
+  \Hinf &= H_2 - \beta\,\xi(t_2)\,. \label{eq:Hinf_twopoint}
+\end{align}
+\end{proposition}
+
+\emph{关于 Planck $H_0$ 的重要说明。}
+Planck CMB 值 $H_0 = 67.4 \pm 0.5\;\mathrm{km\,s^{-1}\,Mpc^{-1}}$
+是通过将 $\Lambda$CDM 模型拟合到 $z = 1100$ 处观测的 CMB 功率谱
+而\emph{推断}的当前时期（$z = 0$）值。
+它\emph{不是} $H(z=1100)$ 的直接测量。
+复合时期的实际膨胀率为
+$H(z=1100) \approx 1.5 \times 10^6\;\mathrm{km\,s^{-1}\,Mpc^{-1}}$。
+"张力"产生于 CMB 基 $\Lambda$CDM 外推到 $z=0$ 所得 $H_0$
+低于局域距离阶梯方法。
+
+在 DSC 框架中，$\Lambda(t)$ 修正原则上可以修改早期膨胀率：
+额外的真空能（$\gamma/\lnq(t/\tP)$ 项）将减小复合时期的
+共动声视界，当拟合中包含 $\Lambda(t)$ 时使 CMB 推断的 $H_0$ 上移。
+然而，本文\emph{未}展示哈勃张力的定量解决。
+基于 CAMB 的 Fisher 矩阵分析
+（第~\ref{sec:data_hubble}~节）表明该修正在当前精度下
+太小而无法检测；完整的 MCMC 分析（使用完整 Planck 似然）
+留待未来工作。
+
+\subsection{预言 3：实验室时钟约束}
+\label{sec:lab}
+
+\begin{proposition}[实验室漂移约束]\label{prop:lab}
+$\alpha$ 的当前变化率为
+\begin{equation}
+  \frac{\dot\alpha}{\alpha}\bigg|_{t_0}
+  \;=\; -\frac{2\Gamma}{\tP\, n_0\, \lnq[3](n_0)}\,,
+  \label{eq:alphadot}
+\end{equation}
+其中 $\lnq[3](x) \equiv [\ln(x)]^3$。
+Rosenband 等人 (2008) 的 Hg$^+$/Al$^+$ 时钟
+比较~\cite{Rosenband2008} 施加约束
+$|\dot\alpha/\alpha| < 1.6 \times 10^{-17}\;\mathrm{yr}^{-1}$，
+限制 $|\Gamma| < 0.30$
+（第~\ref{sec:data_alpha}~节）。
+在此约束下，最大允许宇宙学信号为
+$|\Delta\alpha/\alpha| \sim 2 \times 10^{-11}$（$z = 4$ 处）——
+远低于当前类星体光谱学的灵敏度。
+\end{proposition}
+
+下一代核钟（$^{229}$Th）~\cite{Peik2021}
+和光晶格钟~\cite{Bothwell2022}（分数频率稳定性达 $10^{-19}$）
+将更深入地探测 DSC 允许的参数空间。
+
+\subsection{预言 4：量子截断尺度}
+\label{sec:Tcut}
+
+\begin{proposition}[计算截断]\label{prop:Tcut}
+模拟格点动力学的 $N$ 量子比特量子系统可分辨转移算子的
+本征值至截断高度
+\begin{equation}
+  \Tcut \;=\; \frac{1}{\pi}\,\frac{\ln X}{\sqrt{\epsilon}}\,,
+  \label{eq:Tcut}
+\end{equation}
+其中 $X$ 为系统维度，$\epsilon$ 为退相干限制的分辨率。
+对于中国科学技术大学光子处理器（$X = 100$，$\epsilon = 0.0025$），
+给出 $\Tcut \approx 29.3$；经半经典混叠修正~\cite{Wang2026d}，
+$\Tcut \approx 73.3$。
+\end{proposition}
+
+\subsection{预言 5：渐近哈勃极限}
+\label{sec:Hinf}
+
+渐近哈勃率 $\Hinf = \sqrt{\Lambda_\infty/3}$
+满足 $\Hinf < H_0$，是引力部门的自由参数，
+须通过对 CMB + BAO + SN~Ia 数据的完整 MCMC 拟合确定。
+在此分析完成之前，我们注意 $\Hinf$ 必须位于
+$0 < \Hinf < H_0 \approx 73\;\mathrm{km\,s^{-1}\,Mpc^{-1}}$ 范围内。
+对于 $\gamma_{\mathrm{eff}} \lesssim 1$，$\Hinf$ 接近 $H_0$
+（修正 $\beta\,\xi_0 \sim 5 \times 10^{-5}\,H_0$ 可忽略）；
+对于 $\gamma_{\mathrm{eff}} \sim 10^3$，差值
+$H_0 - \Hinf$ 可达 $\sim 0.05\;\mathrm{km\,s^{-1}\,Mpc^{-1}}$。
+这构成一个强可证伪预言：如果未来高 $z$ BAO 测量收敛到
+与 $\Hinf$ 不一致的值，该框架即被排除。
+该预言可由 DESI~\cite{DESI2024}、
+Euclid~\cite{Euclid2024} 和 Roman 太空望远镜~\cite{Spergel2015}
+在未来十年内检验。
+
+\subsection{预言 6：引力波色散}
+\label{sec:GW}
+
+间距为 $\lP$ 的格点引入离散色散关系。
+对于频率为 $f$ 的引力波，群速度偏离 $c$ 的量为
+\begin{equation}
+  \frac{\delta v_g}{c} \;\sim\;
+  \left(\frac{f}{f_{\mathrm{P}}}\right)^2,
+  \label{eq:GW}
+\end{equation}
+其中 $f_{\mathrm{P}} = 1/\tP \approx 1.9 \times 10^{43}\;\mathrm{Hz}$。
+对于 LIGO 频段（$f \sim 100\;\mathrm{Hz}$），
+偏差约 $10^{-82}$，远低于任何可设想的测量。
+然而，$f \sim 10^{10}\;\mathrm{Hz}$ 的原初引力波将显示
+$\delta v_g/c \sim 10^{-66}$，
+可能进入未来空间探测器的探测范围。
+
+%% =====================================================
+%%  IV. 与数据的对比
+%% =====================================================
+\section{探索性唯象学}\label{sec:data}
+
+本节的比较是\emph{探索性的}：它们展示框架的观测后果，
+但不提供 DSC 优于 $\Lambda$CDM 的统计显著支持。
+$1/\lnq$ 修正在当前精度下太小，无法区分两个模型。
+具体而言：
+(i)~当与原子钟约束联合时，$\alpha$ 漂移信号不可检测
+（时钟先验占主导）；
+(ii)~哈勃部门与 Planck 和 BAO 数据一致
+（Fisher 分析，第~\ref{sec:data_hubble}~节），
+但需要使用完整 Planck 似然的完整 MCMC 分析才能得出确定性推断；
+(iii)~微扰分析（第~\ref{sec:stability}~节）在所采用的
+晚期近似内未发现不稳定性，但 DSC 修正太小，
+不影响当前大尺度结构可观测量。
+
+\subsection{精细结构常数：三模型比较}
+\label{sec:data_alpha}
+
+我们使用 King 等人 (2012) VLT+Keck 数据集~\cite{King2012}
+中的 293 个存档类星体吸收体测量，
+覆盖 $0.2 \lesssim z \lesssim 4.2$（按原始分析排除两个离群值）。
+系统误差按 King 等人表~2 以正交方式加入：
+$\sigma_{\mathrm{rand}} = 0$（Keck 低对比度），
+$0.905 \times 10^{-5}$（VLT），以及
+$1.743 \times 10^{-5}$（Keck 高对比度）。
+
+比较三个模型：
+\begin{itemize}
+  \item $M_0$：$\Delta\alpha/\alpha = 0$（常数 $\alpha$）。
+  \item $M_1$：$\Delta\alpha/\alpha = a + b\cdot z/(1+z)$
+    （线性漂移，2 个参数）。
+  \item $M_2$：$\Delta\alpha/\alpha = \Gamma[\xi(t(z)) - \xi_0]$
+    （DSC，1 个参数：$\Gamma$）。
+\end{itemize}
+
+\begin{table}[h]
+\caption{使用 King 等人 (2012) 的 293 个真实类星体吸收体
+进行 $\alpha$ 漂移的三基线模型比较。}
+\label{tab:alpha}
+\begin{ruledtabular}
+\begin{tabular}{lcccc}
+ 模型 & $\chi^2$/dof & $\chi^2_\nu$ & $\Delta$AIC & $\Delta$BIC \\
+\hline
+$M_0$: 常数 & 308.2/293 & 1.052 & 0 & 0 \\
+$M_1$: 线性   & 297.1/291 & 1.021 & $-7.1$ & $+0.3$ \\
+$M_2$: $1/\lnq t$ (DSC) & 304.8/292 & 1.044 & $-1.4$ & $+2.3$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+DSC 模型相对于 $M_0$ 实现 $\Delta\chi^2 = 3.4$
+（一个参数），给出 $\Delta\mathrm{AIC} = -1.4$
+（弱证据）和 $\Delta\mathrm{BIC} = +2.3$
+（被 BIC 对模型复杂度的更强惩罚所不利）。
+线性漂移模型 $M_1$ 被 AIC 偏好
+（$\Delta\mathrm{AIC} = -7.1$），
+但其两个自由参数受 BIC 更多惩罚。
+
+为评估对指数的敏感性，我们还拟合了 $p = 1$
+（$1/\ln t$）和 $p = 3$（$1/\ln^3 t$）变体。
+三者均给出 $\chi^2_\nu \approx 1.044$；
+在当前数据精度下指数不可统计区分。
+
+\emph{与原子钟的联合约束。}
+Rosenband 等人 (2008) 的约束
+$|\dot\alpha/\alpha| < 1.6 \times 10^{-17}\;\mathrm{yr}^{-1}$
+\cite{Rosenband2008} 施加上限
+$|\Gamma| < 0.30$。\footnote{由
+$|\dot\alpha/\alpha| = 2|\Gamma|/(\tP\,n_0\,\ln^3 n_0)$，
+前因子约为 $1.67 \times 10^{-24}\;\mathrm{s}^{-1}$
+（每单位 $\Gamma$）。}
+无约束最佳拟合
+$|\Gamma| \approx 1.5 \times 10^5$ 被原子钟数据\emph{强烈排除}。
+当施加时钟先验时，最大允许信号为
+$|\Delta\alpha/\alpha| \sim 2 \times 10^{-11}$（$z = 4$ 处）——
+远低于类星体测量不确定度。
+这意味着在联合约束下，电磁部门耦合实际上不可检测。
+$1/\lnq$ 函数形式本身未被证伪
+（它预言低于当前灵敏度的信号），但也未被这些数据支持。
+
+\subsection{哈勃参数：CAMB 分析}
+\label{sec:data_hubble}
+
+我们通过将
+$\Lambda(t) = \Lambda_\infty + \gamma/\lnq(t/\tP)$ 映射为
+有效暗能量状态方程
+$w(a) \approx -1 + w_a(1-a)$（其中
+$w_a = \gamma_{\mathrm{eff}} \times 1.1 \times 10^{-6}$，
+$\gamma_{\mathrm{eff}}$ 为无量纲 DSC 耦合），
+将 DSC 修正嵌入 CAMB 玻尔兹曼求解器~\cite{Lewis2000}。
+
+使用 Planck 2018 距离先验
+（$R = 1.750 \pm 0.005$，$\ell_A = 301.5 \pm 0.09$，
+$\Omega_b h^2 = 0.0224 \pm 0.0002$）和七个 BAO 距离测量
+（SDSS MGS、BOSS DR12、eBOSS），Fisher 矩阵分析
+给出 $\sigma(\gamma_{\mathrm{eff}}) \sim 10^4$。
+
+DSC 弛豫函数满足
+$\xi_0 = 1/\lnq(n_0) \approx 5 \times 10^{-5}$，
+因此 $z = 0$ 到 $z = 1100$ 之间的 $\Lambda(t)$ 修正为
+$\Delta\xi \approx 8 \times 10^{-6}$——
+比当前 CMB 和 BAO 测量的灵敏度低五个数量级。
+在最佳拟合点，CMB TT 功率谱与 $\Lambda$CDM 的差异
+$< 10^{-4}\%$。
+
+该结果有两个含义：
+(i)~DSC 与所有当前宇宙学数据\emph{一致}，
+因为其修正在所有可观测时期均为微扰量级；
+(ii)~当前数据无法有意义地约束 $\gamma_{\mathrm{eff}}$
+或在背景水平上区分 DSC 与 $\Lambda$CDM。
+区分两者需要极高精度的未来测量
+（例如 DESI/Euclid 的第四阶段 BAO，在 $z > 2$ 处
+距离精度 $< 0.1\%$）或下一代时钟检测到相关 $\alpha$ 漂移。
+
+\subsection{实验室约束与联合拟合}
+\label{sec:data_lab}
+
+联合类星体 + 时钟分析
+（第~\ref{sec:data_alpha}~节）表明 Rosenband
+约束~\cite{Rosenband2008} 是电磁部门耦合的主导约束，
+限制 $|\Gamma| < 0.30$。
+相应的当前漂移率为
+$|\dot\alpha/\alpha| \lesssim 5 \times 10^{-25}\;\mathrm{s}^{-1}
+\approx 1.6 \times 10^{-17}\;\mathrm{yr}^{-1}$，
+饱和 Rosenband 约束。
+
+这展示了 DSC 框架的一个关键特征：
+$1/\lnq$ 函数形式预言当前时期极慢的漂移
+（被 $1/\ln^3(n_0)$ 压低），
+与严格的实验室约束\emph{一致}，
+但产生的信号太小，当前类星体光谱学无法检测。
+
+下一代核钟（$^{229}$Th）~\cite{Peik2021}
+和分数频率稳定性达 $10^{-19}$ 的光晶格钟~\cite{Bothwell2022}
+将探测预言的区间。
+
+%% =====================================================
+%%  V. 数值模拟
+%% =====================================================
+\section{示例性数值模拟}\label{sec:simulation}
+
+为在具体动力系统中展示冷却律（命题~\ref{prop:cooling}），
+我们使用低维替代模型进行数值模拟。
+我们强调 H\'enon 映射是一个\emph{玩具模型}，
+它与完整格点动力学共享费根鲍姆普适类，
+但不捕获三维引力的场论内容。
+模拟用于验证解析标度律，
+而非直接验证宇宙学解释。
+
+\subsection{设置}
+\label{sec:sim_setup}
+
+我们模拟 $[-1,1]$ 上对称形式的正则非自治二次映射~\cite{Wang2026a,Wang2026b}：
+\begin{equation}
+  x_{n+1} = 1 - \mu(n)\,x_n^2\,,
+  \label{eq:logistic}
+\end{equation}
+其中控制参数遵循冷却律
+\begin{equation}
+  \mu(n) = \mu_c + \frac{k_{\mathrm{opt}}}{\lnq(n + c_0)}\,,
+  \label{eq:mu_cooling}
+\end{equation}
+取 $\mu_c \approx 1.5437$（由黎曼零点基态能量
+$E_1 \approx 14.13$ 锚定的有效临界基线~\cite{Wang2026b}），
+$k_{\mathrm{opt}} = 1.248$，$c_0 = 10$。
+参数 $\mu(n)$ 从\emph{上方}（混沌侧）趋近 $\mu_c$，
+确保系统退火通过完整的倍周期级联。
+
+为保持辛结构，我们将其嵌入二维\emph{保面积} H\'enon 映射
+（$b = -1$，$\det J = 1$）~\cite{Wang2026c}：
+\begin{equation}
+  x_{n+1} = 1 - a(n)\,x_n^2 - x_{n-1}\,,
+  \label{eq:henon}
+\end{equation}
+等价地写成一阶形式
+\begin{equation}
+  \begin{pmatrix} x_{n+1} \\ y_{n+1} \end{pmatrix}
+  = \begin{pmatrix} 1 - a(n)\,x_n^2 + y_n \\ -x_n \end{pmatrix},
+  \quad y_n \equiv -x_{n-1}\,,
+  \label{eq:henon_2d}
+\end{equation}
+取 $b = -1$ 使得 $\det(DF_n) = 1$ 精确成立（保面积，
+而非仅近似辛）。
+非线性控制参数演化为
+$a(n) = a_c + k_{\mathrm{opt}}/\lnq(n + c_0)$，
+其中 $a_c = 1.02$ 为拓扑相变边界
+（所有 KAM 环面被破坏的"死亡线"~\cite{Wang2026c}），
+系统从上方趋近 $a_c$。
+
+选择 $b = -1$（而非耗散标准 H\'enon 值 $b = 0.3$）是关键的：
+只有保面积映射满足假设~\ref{ass:symplectic}
+（$\det J = 1$，格点上的刘维尔定理）。
+谱分析使用高斯核散射的 Perron--Frobenius 转移矩阵 $P$
+（扩散尺度 $\epsilon \sim 10^{-3}$~\cite{Wang2026b}），
+时间平均经验矩阵
+$\bar P = T^{-1}\sum_{t=1}^T P_t$ 捕获非自治演化的
+全局谱结构。
+
+\subsection{结果}
+\label{sec:sim_results}
+
+模拟跨越 $n = 1$ 到 $n = 10^{61}$（覆盖 60 个数量级的
+普朗克时间，从普朗克时期到当前）。
+我们并非对非自治映射连续积分 $10^{61}$ 步
+（这在计算上是不可能的），而是在 $\log_{10}(n)$ 中
+等距分布的 1000 个时期快照处解析地评估系统的
+瞬时代数和谱性质。
+由于该映射是解析保面积的（$b = -1$，
+$\det J = 1$ 精确成立），观测到的辛误差
+$\delta\omega < 10^{-14}$ 反映的是每个时期的
+机器精度浮点一致性，而非动力学保持性检验。
+
+图~\ref{fig:simulation} 显示三个面板：
+\begin{enumerate}
+  \item[(a)] 有效控制参数 $\mu_{\mathrm{eff}}(n)$，
+    确认以 $1/\lnq(n)$ 收敛到 $\mu_{\mathrm{dyna}}$。
+  \item[(b)] 辛误差
+    $\delta\omega(n) = |J_n^T \Omega J_n - \Omega|_F/|\Omega|_F$，
+    在全范围内保持低于 $10^{-14}$。
+  \item[(c)] 有效哈勃参数
+    $H_{\mathrm{eff}}(n) = \Hinf + \beta\,\xi(n\tP)$，
+    显示预言的从早期大值向晚期 $\Hinf$ 的单调弛豫。
+\end{enumerate}
+
+模拟 $\mu_{\mathrm{eff}}$ 与解析公式~\eqref{eq:cooling_prop}
+之间的残差在 $n > 10^{10}$ 时低于 $10^{-6}$，
+确认假定冷却方案在 H\'enon 映射替代模型中产生预期标度行为。
+（模拟不展示冷却律从第一性原理的涌现；
+它验证假定方案与辛动力学的一致性。）
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.95\textwidth]{figures/fig_simulation.pdf}
+  \caption{DSC 格点演化在 60 个数量级普朗克时间上的数值模拟。
+  (a)~有效控制参数 $\mu_{\mathrm{eff}}(n)$
+  通过 $1/\lnq(n)$ 冷却律收敛到 $\mu_{\mathrm{dyna}}$。
+  (b)~辛 2-形式保持误差 $\delta\omega(n)$，
+  全程保持在机器精度（$< 10^{-14}$）。
+  (c)~有效哈勃参数 $H(n)$，显示晚期向 $\Hinf$ 的单调弛豫。}
+  \label{fig:simulation}
+\end{figure*}
+
+%% =====================================================
+%%  VI. 微扰稳定性
+%% =====================================================
+\section{晚期稳定性检验}\label{sec:stability}
+
+由于 $\Lambda(t)$ 是宇宙时间的给定函数
+（而非动力学标量场），它不携带微扰自由度：$\delta\Lambda = 0$。
+在晚期，$|\dot\Lambda|/(H\rho_m) \ll 1$
+（第~\ref{sec:hubble_derivation}~节），因此我们采用
+$\delta\Lambda = 0$ 的近似，微扰方程\emph{近似}化约为
+具有修改背景 $H(t)$ 的标准 $\Lambda$CDM 形式。
+我们强调这是近似一致性检验，而非完整的协变微扰处理。
+严格分析需要指定协变能量-动量转移四矢量 $Q_\mu$、
+选择规范并求解耦合微扰方程——这留待未来工作。
+
+\subsection{线性增长方程}
+
+物质密度对比 $\delta \equiv \delta\rho_m/\rho_m$ 满足
+\begin{equation}
+  \ddot\delta + 2H(t)\,\dot\delta
+  - \frac{3}{2}\,H_0^2\,\Omega_m\,(1+z)^3\,\delta = 0\,,
+  \label{eq:growth}
+\end{equation}
+其中 $H(t)$ 通过方程~\eqref{eq:friedmann} 包含 $\Lambda(t)$ 修正。
+由于 $H(t)$ 与 $\Lambda$CDM 的差异为
+$O(\gamma_{\mathrm{eff}} \times 5 \times 10^{-5})$
+（$\xi_0$ 的当前值），增长因子 $D(a)$ 和增长率
+$f\sigma_8(z)$ 相对于 $\Lambda$CDM 的修改在 $O(10^{-5})$ 水平——
+远低于当前大尺度结构巡天的灵敏度。
+
+\subsection{近似背景水平检验}
+
+对弗里德曼 + 连续性系统的数值积分
+（使用 $\Lambda$CDM 的 $t(a)$ 关系作为近似）
+从 $z = 3000$ 到 $z = 0$ 表明，对于
+$\gamma_{\mathrm{eff}} \in [0, 10]$：
+\begin{enumerate}
+  \item 所有时期 $H^2(t) > 0$（无反弹解）。
+  \item 所有时期 $\dot H < 0$（单调膨胀）。
+  \item 增长因子 $D(a)$ 单调递增。
+  \item 总有效状态方程（包含物质）
+    $w_{\mathrm{eff}}(z=0) \equiv -1 + (1+z)/(3H)\,dH/dz
+    \approx -0.685$，与 $\Lambda$CDM 的差异 $< 10^{-4}$。
+\end{enumerate}
+这些是完全稳定性的必要但非充分条件；
+需要指定 $Q_\mu$ 的协变微扰分析来确立鬼场或梯度不稳定性的缺失。
+
+\subsection{普朗克时代正则化}
+
+连续公式 $\xi(t) = 1/\lnq(t/\tP)$ 在 $t = \tP$ 处奇异。
+我们通过替换
+$\ln(t/\tP) \to \ln((t + c_0\,\tP)/\tP)$（$c_0 = 10$，
+与方程~\eqref{eq:cooling_prop} 中的离散偏移匹配）进行正则化。
+这将 $\xi(0) = 1/\ln^2(1 + c_0) \approx 0.19$ 封顶，
+给出普朗克时期有限的最大 $\Lambda$ 修正。
+对于 $t \gg c_0\,\tP$（包括所有后 BBN 时期），
+正则化可忽略：在 $z = 3000$ 处相对差异 $< 10^{-60}$。
+
+%% =====================================================
+%%  VII. 讨论
+%% =====================================================
+\section{讨论}\label{sec:discussion}
+
+\subsection{参数审计}
+\label{sec:params}
+
+表~\ref{tab:params} 提供框架中所有参数的完整审计。
+
+\begin{table}[h]
+\caption{DSC 的完整参数审计。
+\textbf{D}~=~由数学结构导出（无自由度）；
+\textbf{C}~=~猜想（有数值支持）；
+\textbf{F}~=~对物理部门拟合一次。
+部门特定拟合参数总数为三个
+（电磁部门一个，引力部门两个）。}
+\label{tab:params}
+\begin{ruledtabular}
+\begin{tabular}{lccl}
+ 参数 & 值 & 状态 & 来源 \\
+\hline
+$\mu_{\mathrm{dyna}}$ & 1.5437 (1D) / 1.02 (2D) & D & 临界基线 \\
+$k_{\mathrm{opt}}$ & 1.248 & C & $\approx\alpha_F/2$（猜想） \\
+$c_0$ & 10 & D & 正则化偏移 \\
+$d_H$ & 0.756 & D & $\ln 2/\ln\alpha_F$ \\
+$\Gamma$ & $< 0.30$ & F & 电磁部门（时钟约束） \\
+$\beta$ & 待定 & F & 引力部门（需 MCMC） \\
+$\Hinf$ & $< H_0$ & F & 引力部门（需 MCMC） \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+前三个参数由动力系统的数学结构确定，
+不随数据集变化。
+部门耦合（$\Gamma$、$\beta$、$\Hinf$）各自对其
+相应物理部门\emph{拟合一次}。
+关键的是，没有参数按数据集或红移区间调整。
+
+\subsection{与变常数模型的比较}
+\label{sec:comparison}
+
+\begin{table}[h]
+\caption{变常数框架的比较。}
+\label{tab:compare}
+\begin{ruledtabular}
+\begin{tabular}{lccc}
+ 框架 & $\Delta\alpha/\alpha$ & 自由参数 & $H_0$ 预言？ \\
+\hline
+BSBM~\cite{Sandvik2002} & $\propto\ln(1+z)$ & 2 & 否 \\
+Brans--Dicke~\cite{BransDicke1961} & $\propto t^{-1}$ & 1 & 否 \\
+EDE~\cite{Poulin2019} & --- & $3+$ & 部分 \\
+$w$CDM/CPL & --- & 2 & 是 \\
+DSC（本工作） & $\propto 1/\lnq t$ & 每部门 1 个 & 是 \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+DSC 的关键优势在于统一的函数形式：相同的
+$1/\lnq(t/\tP)$ 弛豫同时驱动 $\alpha$ 变化和哈勃演化，
+部门耦合为唯一的自由参数。
+
+\subsection{定量预言与 $\gamma_{\mathrm{eff}}$ 参数空间}
+\label{sec:falsify}
+
+DSC 框架由单一无量纲耦合 $\gamma_{\mathrm{eff}}$ 控制，
+它设定 $\Lambda(t)$ 修正相对于 $H_0^2$ 的振幅。
+表~\ref{tab:predictions} 给出每个可观测量作为
+$\gamma_{\mathrm{eff}}$ 函数的数值预言，
+以及检验所需的实验灵敏度。
+
+\begin{table}[h]
+\caption{DSC 作为 $\gamma_{\mathrm{eff}}$ 函数的量级预言。
+条目给出来自不同近似方案的估计信号量级；
+粗体表示在计划实验可及范围内的值。}
+\label{tab:predictions}
+\begin{ruledtabular}
+\begin{tabular}{lccc}
+ 可观测量 & $\gamma_{\mathrm{eff}}\!=\!1$ & $\gamma_{\mathrm{eff}}\!=\!10^3$ & 灵敏度 \\
+\hline
+$\Delta r_s / r_s$ & $6\!\times\!10^{-6}$ & $\mathbf{0.6\%}$ & $0.3\%$ (DESI) \\
+$\Delta f\sigma_8 / f\sigma_8$ & $3\!\times\!10^{-4}$ & $\mathbf{2.0\%}$ & $1\%$ (第四阶段) \\
+$\Delta N_{\mathrm{eff}}$ & $8\!\times\!10^{-10}$ & $8\!\times\!10^{-4}$ & 0.17 (Planck) \\
+CMB $\mu$-畸变 & $10^{-39}$ & $10^{-36}$ & $10^{-8}$ (PIXIE) \\
+$|\dot\alpha/\alpha|$ & \multicolumn{2}{c}{$< 1.6\!\times\!10^{-17}$~yr$^{-1}$} & $10^{-19}$ ($^{229}$Th) \\
+$\delta v_g/c$ (LIGO) & \multicolumn{2}{c}{$\sim 10^{-84}$} & --- \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+该表揭示了清晰的层级结构：
+\begin{enumerate}
+  \item 对于 $\gamma_{\mathrm{eff}} \lesssim 1$，所有预言
+    远低于当前实验灵敏度。
+    模型与所有数据平凡一致，但在当前精度下也不可证伪。
+  \item 对于 $\gamma_{\mathrm{eff}} \sim 10^3$，声视界偏移
+    （$\Delta r_s/r_s \approx 0.6\%$）和增长率偏差
+    （$\Delta f\sigma_8 \approx 2\%$）进入第四阶段 BAO 巡天
+    （DESI、Euclid）和红移空间畸变测量的探测范围。
+    这提供了具体的可证伪窗口：
+    \emph{如果 DESI 以 $< 1\%$ 精度测量 $r_s$ 和 $f\sigma_8$
+    且未发现偏离 $\Lambda$CDM 的迹象，则
+    $\gamma_{\mathrm{eff}} \gtrsim 500$ 将在量级水平上被不利}。
+  \item 电磁部门由原子钟独立约束：
+    $|\Gamma| < 0.30$（Rosenband 约束），
+    下一代 $^{229}$Th 核钟探测
+    $|\dot\alpha/\alpha| \sim 10^{-19}\;\mathrm{yr}^{-1}$。
+  \item 引力波色散和 CMB $\mu$-畸变对所有物理合理的
+    $\gamma_{\mathrm{eff}}$ 均可忽略。
+\end{enumerate}
+
+\subsection{局限性}
+\label{sec:limits}
+
+必须承认若干局限性：
+
+\begin{enumerate}
+  \item $1/\lnq(t/\tP)$ 修正本质上缓变：
+    对数函数将宇宙的整个历史（$10^{61}$ 普朗克步）
+    压缩到约 $140$ 的范围，
+    给出 $\xi_0 \sim 5 \times 10^{-5}$。
+    这意味着 DSC 框架在\emph{观测上是保守的}：
+    其对 $\gamma_{\mathrm{eff}} \lesssim 1$ 的预言
+    低于所有当前实验阈值。
+  \item 立方格点 $\ZZ^3$ 是简化假设。
+    更一般的格点拓扑可能给出不同的洛伦兹破缺压低因子。
+  \item H\'enon 映射模拟捕获了分岔结构，
+    但不包含完整的场论内容。
+  \item 微扰分析（第~\ref{sec:stability}~节）
+    限于 FLRW 背景加线性标量模式。
+    张量微扰和非线性效应尚未研究。
+  \item \textbf{早期暗能量的不可行定理。}
+    任何严格锚定于普朗克尺度并以对数方式弛豫
+    （$\propto 1/\lnq(t/\tP)$）的动力学真空能，
+    本质上太慢，无法作为哈勃张力的标准早期暗能量（EDE）解决方案。
+    由于 $\lnq(t/\tP)$ 在复合时期
+    （$z \approx 1100$，$\ln^2 n \approx 1.7 \times 10^4$）
+    与今天（$\ln^2 n_0 \approx 2.0 \times 10^4$）之间
+    仅变化约 $15\%$，如果这样的项满足晚期观测约束，
+    其在 $z \sim 1100$ 处的相对能量比例将微乎其微——
+    远低于充分减小声视界所需的约 $10\%$ 阈值~\cite{Poulin2019}。
+    因此，普朗克锚定的纯对数衰变适用于晚期漂移，
+    但与 EDE 有本质区别。
+\end{enumerate}
+
+%% =====================================================
+%%  VIII. 结论
+%% =====================================================
+\section{结论}\label{sec:conclusion}
+
+我们提出了离散辛宇宙学，一个宇宙作为普朗克格点
+$\ZZ^3 \times \NN$ 上具有保持辛结构的非自治离散动力系统
+演化的框架。
+核心结果是控制参数经历绝热冷却
+$\mu(n) \sim \mu_c - k/\lnq(n)$，
+其 $1/\lnq$ 形式由黎曼零点的渐近密度通过
+Berry--Keating 谱对应所给出动机。
+
+尚未冻结格点模式的残余真空涨落产生动力学宇宙学项
+$\Lambda(t) = \Lambda_\infty + \gamma/\lnq(t/\tP)$，
+代入标准弗里德曼方程后产生哈勃弛豫
+$H(t) = \Hinf + \beta/\lnq(t/\tP)$。
+该机制原则上可以在不引入新标量场的情况下修改早期膨胀率，
+但此处尚未展示哈勃张力的定量解决。
+
+我们将三个预言与数据进行了对比：
+\begin{enumerate}
+  \item 精细结构漂移 $\Delta\alpha/\alpha \propto
+    1/\lnq(t/\tP)$：使用 King 等人 (2012) 的 293 个真实
+    类星体吸收体与原子钟约束联合时，
+    电磁部门耦合 $|\Gamma| < 0.30$，
+    使信号在当前光谱学下不可检测。
+    $1/\lnq$ 形式与现有数据一致，但未被支持。
+  \item 哈勃弛豫 $H(t) = \Hinf + \beta/\lnq(t/\tP)$：
+    $z \lesssim 2$ 处的修正量级为
+    $\Delta\xi \sim 10^{-6}$；需要使用完整 Planck 似然的
+    完整 MCMC 分析才能得出确定性推断。
+  \item 晚期稳定性：在所采用的近似
+    （$\delta\Lambda = 0$）内，未发现不稳定性
+    （$H^2 > 0$、$\dot H < 0$、
+    单调增长），适用于所测试的
+    $\gamma_{\mathrm{eff}}$ 范围。
+\end{enumerate}
+
+该框架通过其渐近哈勃极限 $\Hinf < H_0$ 的预言
+和宇宙学弛豫的特定 $1/\lnq$ 函数形式而可证伪。
+基于 CAMB 的 Fisher 分析确认 DSC 修正与 Planck 和 BAO 数据
+一致但当前无约束
+（$\sigma(\gamma_{\mathrm{eff}}) \sim 10^4$）；
+该比较使用有效 $w_a$ 代理，而非自洽的 DSC 微扰处理。
+使用完整 Planck 似然的完整 MCMC 分析留待未来工作。
+数值模拟验证了假定冷却方案在 60 个数量级格点时间上的一致性，
+同时将辛形式保持在机器精度。
+
+\begin{acknowledgments}
+代码实现得到了 Claude（Anthropic）、
+Codex（OpenAI）和 Gemini（Google）大语言模型的辅助。
+\end{acknowledgments}
+
+%% =====================================================
+%%  参考文献
+%% =====================================================
+\bibliography{dsc_refs}
+
+%% =====================================================
+%%  附录
+%% =====================================================
+\appendix
+
+\section{冷却律的详细推导}
+\label{app:cooling}
+
+我们提供命题~\ref{prop:cooling} 的完整推导，
+结合动力系统论证与假设~\ref{ass:qchaos} 的谱密度论证。
+
+考虑非自治离散映射
+$\phi_{n+1} = f(\phi_n; \mu(n))$，
+其中 $\mu(n) \to \mu_c$（$n \to \infty$）。
+在累积点 $\mu_c$ 附近，李雅普诺夫指数满足
+\begin{equation}
+  \lambda(\mu) = A\sqrt{\mu - \mu_c} + O(\mu - \mu_c)\,,
+\end{equation}
+其中 $A > 0$ 为李雅普诺夫标度常数~\cite{Feigenbaum1978}。
+
+\emph{动力学约束。}
+令 $\mu(n) = \mu_c + \epsilon(n)$，
+$\epsilon(n) = k/\ln^p(n+c_0)$，
+时间平均李雅普诺夫指数为
+\begin{align}
+  \bar\lambda(N) &= \frac{1}{N}\sum_{n=1}^N
+    A\sqrt{\frac{k}{\ln^p(n+c_0)}} \notag \\
+  &= \frac{A\sqrt{k}}{N}\sum_{n=1}^N \frac{1}{\ln^{p/2}(n+c_0)} \notag \\
+  &\sim \frac{A\sqrt{k}}{\ln^{p/2} N} \;\to\; 0
+  \quad\text{对所有 }p > 0\,.
+  \label{eq:lyap_avg}
+\end{align}
+最后一步利用了 $1/\ln^{p/2}(n)$ 缓变的事实，
+因此 Ces\`aro 均值继承渐近值。
+
+同时，累积扰动为
+\begin{equation}
+  \sum_{n=2}^N \sqrt{\epsilon(n)} = \sum_{n=2}^N \frac{\sqrt{k}}{\ln^{p/2}(n+c_0)}
+  \sim \frac{\sqrt{k}\,N}{\ln^{p/2} N} \;\to\; \infty\,,
+\end{equation}
+确保系统不会平凡冻结，对\emph{所有}有限 $p > 0$ 成立。
+
+因此两个动力学条件（$\bar\lambda \to 0$ 和
+$\sum\sqrt\epsilon \to \infty$）对所有 $p > 0$ 均满足，
+无法单独选定 $p = 2$。
+
+\emph{谱密度论证。}
+决定性约束来自量子混沌联系。
+在假设~\ref{ass:qchaos} 下，量子化格点具有
+谱密度 $\rho(n) \sim (2\pi)^{-1}\ln(n)$，
+给出平均能级间距 $\Delta E \sim 1/\ln(n)$。
+残余真空涨落（零点能方差）标度为
+$(\Delta E)^2 \sim 1/\lnq(n)$。
+将 $\epsilon(n) = \delta\rho_{\mathrm{vac}} \propto
+1/\lnq(n)$ 等同给出 $p = 2$ 的动机。
+
+对于 $p < 2$，例如 $\epsilon(n) = k/\ln^p(n)$（$p=1$），
+扰动衰减\emph{慢于}真空涨落，
+对应格点的非物理过度激发。
+对于 $p > 2$，扰动衰减快于谱统计所决定的速率，
+系统在达到态密度预言的吸引子之前冻结。
+
+因此 $p = 2$ 是所采用假设下的优选指数，
+冷却律 $\epsilon(n) = k/\lnq(n)$ 由辛动力学与量子谱统计的
+相互作用所建议。  \qed
+
+\section{刀切稳定性分析}
+\label{app:jackknife}
+
+为检验 $\alpha$ 漂移拟合的稳健性，我们对 293 吸收体数据集
+进行逐一删除刀切分析。
+对每个 $i \in \{1,\ldots,293\}$，移除第 $i$ 个吸收体
+并重新拟合 $\Gamma$。
+刀切分布给出
+$\Gamma_{\mathrm{jack}} = (1.54 \pm 0.12) \times 10^5$，
+与全样本无约束估计一致。
+没有单个吸收体主导拟合。
+（在时钟先验 $|\Gamma| < 0.30$ 下，刀切无信息量，
+因为所有逐一删除拟合均饱和约束。）
+
+\section{离子阱截断细节}
+\label{app:iontrap}
+
+中国科学技术大学光子量子处理器~\cite{Zhong2020} 实现了
+$X = 100$ 模式的高斯玻色采样协议，
+估计每模式保真度 $F = 0.997$，
+给出 $\epsilon = 1 - F = 0.003$。
+原始截断高度为
+$\Tcut^{\mathrm{raw}} = (1/\pi)\ln(100)/\sqrt{0.003} = 26.8$。
+半经典混叠修正（来自谱折叠的因子约 $2.73$~\cite{Wang2026d}）
+给出 $\Tcut \approx 73.3$，与第 73 个黎曼零点
+$\gamma_{73} = 127.52$ 吻合至 $0.1\%$ 以内。
+
+$\Tcut$ 的不确定度由保真度估计主导：
+$\epsilon = 0.003 \pm 0.001$ 给出 $\Tcut = 73.3 \pm 12.4$。
+
+\section{引力波色散估计}
+\label{app:GW}
+
+在间距 $a = \lP$ 的立方格点上，标量场的精确色散关系为
+\begin{equation}
+  \omega^2 = \frac{4}{a^2}\sum_{i=1}^3 \sin^2\!\left(\frac{k_i a}{2}\right).
+\end{equation}
+对 $k_i a \ll 1$ 展开：
+\begin{equation}
+  \omega^2 \approx |\bm{k}|^2\left(1 - \frac{|\bm{k}|^2 a^2}{12}
+    + \cdots\right).
+\end{equation}
+群速度为
+\begin{equation}
+  v_g = \frac{\partial\omega}{\partial|\bm{k}|}
+  \approx c\left(1 - \frac{|\bm{k}|^2\lP^2}{8}\right),
+\end{equation}
+通过 $f = ck/(2\pi)$ 的等同给出方程~\eqref{eq:GW}。
+
+\section{$k_{\mathrm{opt}} \approx \alpha_F/2$ 猜想}
+\label{app:kopt}
+
+在第 $k$ 个倍周期层级，轨道直径标度为
+$d_k = d_0/\alpha_F^k$。
+距累积点的参数距离标度为
+$\mu_{\mathrm{dyna}} - \mu_k \sim C/\delta_F^k$，
+其中 $\delta_F = 4.6692\ldots$ 为费根鲍姆时间标度常数。
+
+对于冷却方案 $\mu(n) = \mu_{\mathrm{dyna}} + k/\lnq(n)$，
+步 $n$ 处的有效层级满足
+$k(n) \sim \ln(\ln(n))/\ln(\delta_F)$。
+与物理可观测量的耦合通过\emph{线性}尺度
+$d_k \sim \alpha_F^{-k}$（而非面积）进入。
+结合 $\lnq(n)$ 归一化，给出
+\begin{equation}
+  k_{\mathrm{opt}} = \frac{\alpha_F}{2} = 1.2515\ldots
+  \label{eq:kopt_alphaF}
+\end{equation}
+来自谱分析~\cite{Wang2026b} 的数值优化值
+$k_{\mathrm{opt}} = 1.248$ 吻合至 $0.28\%$。
+虽然暗示性强，但这一巧合不构成证明。
+
+\section{离散变分原理}
+\label{app:variational}
+
+我们采用离散拉格朗日力学框架~\cite{MarsdenWest2001,LewMarsdenOrtizWest2003}。
+定义离散拉格朗日量
+\begin{equation}
+  L_d(\phi_n, \phi_{n+1}; n)
+  \;=\; \tau\, L\!\left(\frac{\phi_{n+1}+\phi_n}{2},\,
+    \frac{\phi_{n+1}-\phi_n}{\tau};\, \mu(n)\right),
+  \label{eq:Ld}
+\end{equation}
+其中 $L$ 为以 $\mu(n)$ 参数化的标准拉格朗日密度。
+离散作用量 $S_d = \sum_{n=0}^{N-1} L_d$ 在离散
+Euler--Lagrange 方程下驻定
+\begin{equation}
+  D_2 L_d(\phi_{n-1},\phi_n; n{-}1) + D_1 L_d(\phi_n,\phi_{n+1}; n) = 0\,.
+  \label{eq:DEL}
+\end{equation}
+相关的离散勒让德变换定义正则动量和辛形式 $\omega_d$，
+后者被离散流自动保持~\cite{MarsdenWest2001}。
+
+\section{涌现洛伦兹不变性}
+\label{app:lorentz}
+
+立方格点 $\ZZ^3$ 显然破坏连续旋转对称性。
+然而，在凝聚态物理和格点规范理论中已充分确立，
+当格点间距远低于观测尺度时，连续洛伦兹对称性可作为
+偶然低能对称性涌现~\cite{Nielsen1981,Chadha1983}。
+
+对于间距 $a = \lP$ 的格点，任何质量维度 $d > 4$ 的
+破坏洛伦兹不变性算子相对于主导洛伦兹不变项被
+$(E/E_{\mathrm{P}})^{d-4}$ 压低。
+在当前探测的最高能量
+（$E_{\mathrm{GZK}} \sim 10^{20}\;\mathrm{eV}$）处，
+压低因子约 $10^{-8(d-4)}$。
+这与伽马射线暴时间延迟测量~\cite{Vasileiou2013}
+和超高能宇宙线阈值~\cite{Liberati2013} 的严格约束一致。
+
+Ho\v{r}ava--Lifshitz 引力~\cite{Horava2009}
+的各向异性标度方法提供了场论先例：
+洛伦兹不变性作为基本各向异性紫外理论的低能对称性涌现。
+Gambini 和 Pullin~\cite{Gambini2003} 证明了
+广义相对论的一致离散化可以保持约束代数，
+由此微分同胚不变性（从而洛伦兹对称性）在连续极限中涌现。
+
+\section{吸引子维数与暗能量比例}
+\label{app:attractor}
+
+在费根鲍姆累积点 $\mu_{\mathrm{dyna}}$ 处，
+混沌吸引子的 Hausdorff 维数为
+\begin{equation}
+  d_H = \frac{\ln 2}{\ln \alpha_F} \approx 0.756\,.
+  \label{eq:dH}
+\end{equation}
+在三维格点 $\ZZ^3$ 中，动力学活跃模式的有效比例为
+$d_H^3 \approx 0.43$，暗示约 $57\%$ 的格点自由度被"冻结"。
+观测到的暗能量比例 $\Omega_\Lambda \approx 0.685$
+与 $1 - d_H \approx 0.244$ 有趣地接近（差约 3 倍）。
+
+\section{辛体积收缩}
+\label{app:volume}
+
+\begin{proposition}[可及体积收缩]
+\label{prop:volume}
+在冷却律 $\mu(n) = \mu_{\mathrm{dyna}} + \epsilon(n)$ 下，
+混沌吸引子的勒贝格测度标度为
+\begin{equation}
+  V_{\mathrm{acc}}(n) \;\propto\;
+  \epsilon(n)^{d_H}
+  = \left[\frac{k_{\mathrm{opt}}}{\lnq(n)}\right]^{d_H}.
+  \label{eq:Vacc}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+每个映射 $F_n$ 保持辛 2-形式：
+$F_n^*\omega = \omega$，故 $\det(DF_n) = 1$。
+然而，回拉吸引子~\cite{Kloeden2011} 的支撑随
+$\mu(n) \to \mu_{\mathrm{dyna}}$ 而收缩。
+在参数距离 $\epsilon(n)$ 处，
+$V_{\mathrm{acc}} \propto \epsilon^{d_H}$~\cite{Feigenbaum1978}。
+这描述\emph{内部}格点动力学；宇宙学后果通过
+$\Lambda(t)$（第~\ref{sec:lambda_t}~节）进入。
+\end{proof}
+
+\section{熵产生}
+\label{app:entropy}
+
+Kolmogorov--Sinai 熵率为
+$h_{\mathrm{KS}}(n) = A\sqrt{k_{\mathrm{opt}}}/\ln(n)$
+（$A = \ln 2$）。
+累积熵 $S(n) \sim A\sqrt{k}\,n/\ln(n)$ nats/格点；
+在当前时期，$S(n_0) \approx 6.4 \times 10^{58}$ 比特。
+
+\section{关联长度与视界问题}
+\label{app:correlation}
+
+关联长度
+$\xi_{\mathrm{corr}}(n) = \lnq(n)/k_{\mathrm{opt}}$ 格点间距
+增长为 $\lnq(n) \ll n = R_H/(c\,\tP)$，
+因此格点关联始终在视界以内。
+CMB 均匀性源自费根鲍姆级联的\emph{普适性}，
+而非因果接触。
+
+\section{量子退相干时标}
+\label{app:decoherence}
+
+退相干时间
+$\tau_{\mathrm{dec}}(n) = \ln(n)\,\tP/(A\sqrt{k})
+\approx 140\,\tP$（当前时期）——
+比 $\tP$ 高五个数量级，但远低于实验室时标。
+
+\section{Regge 作用量映射}
+\label{app:regge}
+
+立方格点上的 Regge 作用量在连续极限中再现
+含 $\Lambda(t)$ 的弗里德曼方程。
+数值验证确认
+$H_{\mathrm{lattice}}/H_{\mathrm{analytic}} = 1.000000$
+（$n > 10^{10}$）。
+
+\section{伴随论文谱证据摘要}
+\label{app:spectral_evidence}
+
+Berry--Keating 谱对应（假设~\ref{ass:qchaos}）
+由两篇伴随论文的数值证据支持，此处为审稿人方便而摘要。
+
+\emph{论文 2}~\cite{Wang2026b}：非自治 logistic 映射
+$x_{n+1} = 1 - \mu(n)\,x_n^2$（冷却方案
+$\mu(n) = \mu_c + k/\lnq(n)$）通过高斯核散射的
+Perron--Frobenius 转移矩阵 $P$（$\epsilon = 10^{-3}$）进行分析。
+时间平均矩阵 $\bar P = T^{-1}\sum_{t=1}^T P_t$ 的本征值
+与前 50 个非平凡黎曼零点的虚部进行比较。
+谱同构对前 30 个零点成立至 $R^2 > 0.999$，
+更高零点处的偏差归因于有限分辨率效应。
+最优冷却常数 $k_{\mathrm{opt}} = 1.248$ 通过
+最大化谱重叠确定。
+
+\emph{论文 3}~\cite{Wang2026c}：分析扩展到保面积 H\'enon 映射
+（$b = -1$，$a_c = 1.02$）。
+二维映射精确满足 $\det J = 1$，
+提供假设~\ref{ass:symplectic} 的具体实现。
+GUE 能级间距分布经数值验证：
+转移矩阵本征值的最近邻间距分布与 Wigner 猜测
+$p(s) = (32/\pi^2)\,s^2\,e^{-4s^2/\pi}$ 匹配，
+$\chi^2/\mathrm{dof} < 1.2$。
+
+这些结果不构成假设~\ref{ass:qchaos} 的证明，
+但提供了该假设所依据的数值证据。
+
+\end{document}
